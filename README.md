@@ -16,6 +16,9 @@ traffic between the official Fosi app and the device on the local network. It is
 working if a firmware update changes the API. Provided as-is, with no warranty —
 use at your own risk.
 
+Fosi Audio and S3 are trademarks of their respective owners and are used here only
+to identify the compatible device.
+
 ## Features
 
 - **Media player** — play / pause / stop / next / previous, volume, mute,
