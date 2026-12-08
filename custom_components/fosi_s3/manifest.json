@@ -1,6 +1,7 @@
 {
   "domain": "fosi_s3",
   "name": "Fosi Audio S3",
+  "categories": ["media_entertainment.speakers_audio"],
   "codeowners": ["@faiz-m"],
   "config_flow": true,
   "dependencies": [],

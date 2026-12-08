@@ -32,12 +32,18 @@ use at your own risk.
 
 ## Requirements
 
-- Home Assistant 2024.1.0 or newer.
+- Home Assistant 2024.6.0 or newer.
 - A Fosi Audio S3 on the same network, reachable by IP.
 
 ## Installation
 
-### HACS (recommended)
+### Marketplace / HACS (recommended)
+
+On Home Assistant 2026.11 or newer, click to open this repository in the Marketplace:
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=faiz-m&repository=ha_fosi_s3&category=integration)
+
+On older versions with HACS installed, add it as a custom repository:
 
 1. In Home Assistant, go to **HACS → Integrations**.
 2. Open the menu (⋮) → **Custom repositories**.
