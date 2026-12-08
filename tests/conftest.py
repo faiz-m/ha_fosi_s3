@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from homeassistant.util import slugify
+
 from custom_components.fosi_s3.pyfosi.models import (
     AudioFormat,
     DeviceInfo,
@@ -29,14 +30,14 @@ def auto_enable_custom_integrations(enable_custom_integrations):
 
 def make_device_info(**overrides) -> DeviceInfo:
     """Create a DeviceInfo object with defaults."""
-    defaults = dict(
-        product_name="Fosi S3",
-        manufacturer="Fosi Audio",
-        firmware_version="1.0.0",
-        device_name="Living Room",
-        system_member_id="fosis3-00000000-0000-0000-0000-000000000000",
-        features=["airplay", "bluetooth", "spotify"],
-    )
+    defaults = {
+        "product_name": "Fosi S3",
+        "manufacturer": "Fosi Audio",
+        "firmware_version": "1.0.0",
+        "device_name": "Living Room",
+        "system_member_id": "fosis3-00000000-0000-0000-0000-000000000000",
+        "features": ["airplay", "bluetooth", "spotify"],
+    }
     defaults.update(overrides)
     return DeviceInfo(**defaults)
 
@@ -47,8 +48,8 @@ DEVICE_SLUG = slugify(make_device_info().device_name)
 
 def make_device_state(**overrides) -> DeviceState:
     """Create a DeviceState object with defaults."""
-    defaults = dict(
-        player=PlayerState(
+    defaults = {
+        "player": PlayerState(
             state=PlayState.STOPPED,
             source=SourceInfo(),
             audio_format=AudioFormat(),
@@ -60,10 +61,10 @@ def make_device_state(**overrides) -> DeviceState:
                 "seekTime": True,
             },
         ),
-        power=PowerState(target=PowerTarget.ONLINE, reason="userActivity"),
-        volume=50,
-        muted=False,
-    )
+        "power": PowerState(target=PowerTarget.ONLINE, reason="userActivity"),
+        "volume": 50,
+        "muted": False,
+    }
     defaults.update(overrides)
     return DeviceState(**defaults)
 

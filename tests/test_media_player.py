@@ -38,6 +38,9 @@ from homeassistant.const import (
     STATE_PLAYING,
 )
 from homeassistant.core import HomeAssistant
+from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+from custom_components.fosi_s3.const import DOMAIN
 from custom_components.fosi_s3.pyfosi.models import (
     AudioFormat,
     PlayerState,
@@ -46,9 +49,6 @@ from custom_components.fosi_s3.pyfosi.models import (
     PowerTarget,
     SourceInfo,
 )
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-
-from custom_components.fosi_s3.const import DOMAIN
 
 from .conftest import DEVICE_SLUG, make_device_state
 

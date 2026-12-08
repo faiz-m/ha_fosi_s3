@@ -437,7 +437,7 @@ class FosiS3Client:
             raise
         except Exception:
             # Still unreachable; the next poll iteration will back off and retry.
-            _LOGGER.debug("Re-subscription attempt failed; will retry")
+            _LOGGER.debug("Re-subscription attempt failed; will retry", exc_info=True)
 
     def _process_poll_events(self, events: list[dict]) -> None:
         changed = False
@@ -607,6 +607,7 @@ class FosiS3Client:
                     sources.append(title)
             return sources if sources else list(SOURCES_INTERNAL.keys())
         except Exception:
+            _LOGGER.debug("Could not read sources; using defaults", exc_info=True)
             return list(SOURCES_INTERNAL.keys())
 
 
